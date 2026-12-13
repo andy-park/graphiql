@@ -1,15 +1,15 @@
 const express = require('express');
-const expressGraphQL = require('express-graphql');
+const { createHandler } = require('graphql-http/lib/use/express');
 const schema = require('./schema/schema');
 
 const app = express();
 
-app.use('/graphql', expressGraphQL({
-    schema,
-    //Development use only
-    graphiql: true
-}));
+app.all('/graphql', createHandler({ schema }));
 
-app.listen(4000, () => {
-    console.log("We're on");
-});
+if (require.main === module) {
+    app.listen(4000, '127.0.0.1', () => {
+        console.log('GraphQL API listening on http://127.0.0.1:4000/graphql');
+    });
+}
+
+module.exports = app;
